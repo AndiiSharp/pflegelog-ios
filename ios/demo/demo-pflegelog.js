@@ -52,7 +52,6 @@
     sc(500),
     () => D.tap('[data-a="check"][data-c="doc_meds"]', { after: 700 }),
     () => D.tap('[data-a="check"][data-c="doc_reports"]', { after: 700 }),
-    sc(1300),
     () => D.type('#f_q', 'Nachts zweimal Hilfe – unbedingt erwähnen', { after: 700, speed: 50 }),
     () => D.tap('[data-a="addQ"]', { after: 1200 }),
     () => D.tap('[data-a="editMed"][data-id="0"]', { after: 1200 }),
