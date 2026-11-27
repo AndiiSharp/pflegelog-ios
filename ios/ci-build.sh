@@ -26,16 +26,17 @@ import json,sys
 d=json.load(sys.stdin)['devices']
 keys=sorted([k for k in d if 'iOS' in k], key=lambda k:[int(x) for x in __import__('re').search(r'iOS-(\d+)(?:-(\d+))?',k).groups(default='0')])
 for k in reversed(keys):
-    for x in d[k]:
-        if x['name'].startswith('$KIND'):
-            print(x['udid']); sys.exit()")
+    c=[x for x in d[k] if x['name'].startswith('$KIND') and 'Fold' not in x['name']]
+    p=[x for x in c if x['name'].endswith('Pro') or x['name'].endswith('Pro Max') or 'Pro (' in x['name']] or c
+    if p:
+        print(p[-1]['udid']); print(p[-1]['name'], k, file=sys.stderr); sys.exit()")
   echo "== Starttest auf $KIND ($UDID) =="
   xcrun simctl boot "$UDID" 2>/dev/null || true
   xcrun simctl bootstatus "$UDID" -b > /dev/null
   xcrun simctl install "$UDID" "$APP"
   xcrun simctl launch "$UDID" "$BID"
   sleep 20
-  xcrun simctl io "$UDID" screenshot "$OUT/$KIND-start.png"
+  xcrun simctl io "$UDID" screenshot "$OUT/$KIND-start.png" || xcrun simctl io "$UDID" screenshot --display=1 "$OUT/$KIND-start.png" || echo "Hinweis: kein Bildschirmfoto moeglich"
   if xcrun simctl spawn "$UDID" launchctl list | grep -q "$BID"; then
     echo "OK: App laeuft auf $KIND"
   else
