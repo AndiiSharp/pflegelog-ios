@@ -16,7 +16,7 @@ BID=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Info.plist")
 UDID=$(xcrun simctl list devices available -j | python3 -c "
 import json,sys
 d=json.load(sys.stdin)['devices']
-keys=sorted([k for k in d if 'iOS' in k], key=lambda k:[int(x) for x in k.split('iOS-')[1].split('-')])
+keys=sorted([k for k in d if 'iOS' in k], key=lambda k:[int(x) for x in __import__('re').search(r'iOS-(\d+)(?:-(\d+))?',k).groups(default='0')])
 for k in reversed(keys):
     devs=[x for x in d[k] if x['name'].startswith('iPhone')]
     pref=[x for x in devs if x['name'].endswith('Pro')] or devs

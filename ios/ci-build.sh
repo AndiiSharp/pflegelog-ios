@@ -24,7 +24,7 @@ for KIND in iPhone iPad; do
   UDID=$(xcrun simctl list devices available -j | python3 -c "
 import json,sys
 d=json.load(sys.stdin)['devices']
-keys=sorted([k for k in d if 'iOS' in k], key=lambda k:[int(x) for x in k.split('iOS-')[1].split('-')])
+keys=sorted([k for k in d if 'iOS' in k], key=lambda k:[int(x) for x in __import__('re').search(r'iOS-(\d+)(?:-(\d+))?',k).groups(default='0')])
 for k in reversed(keys):
     for x in d[k]:
         if x['name'].startswith('$KIND'):
